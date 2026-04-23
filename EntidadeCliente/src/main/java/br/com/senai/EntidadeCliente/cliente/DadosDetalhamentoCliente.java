@@ -1,4 +1,17 @@
 package br.com.senai.EntidadeCliente.cliente;
 
-public record DadosDetalhamentoCliente() {
+public record DadosDetalhamentoCliente(
+        Long id,
+        String nome,
+        String email,
+        String cpf,
+        String telefone
+) {
+    public DadosDetalhamentoCliente(Cliente cliente){
+        this(cliente.getId(),
+                cliente.getNome(),
+                cliente.getEmail(),
+                cliente.getCpf(),
+                cliente.getTelefone());
+    }
 }
